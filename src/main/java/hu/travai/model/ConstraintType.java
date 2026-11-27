@@ -1,0 +1,17 @@
+
+package hu.travai.model;
+
+public enum ConstraintType {
+
+    MAX_DAILY_MINUTES,
+
+    MUST_VISIT_ATTRACTION,
+
+    EXCLUDE_ATTRACTION,
+
+    MIN_TRANSFER_MINUTES,
+
+    REQUIRE_ACCOMMODATION,
+
+    MAX_TRANSPORT_MINUTES
+}

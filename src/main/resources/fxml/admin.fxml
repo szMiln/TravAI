@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.AdminController"
+      spacing="22"
+      styleClass="root-container">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Administration"
+           styleClass="form-title"/>
+
+    <Label text="Manage users and travel catalog data."
+           styleClass="subtitle"/>
+
+    <Label text="Administrator access"
+           styleClass="role-label"/>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"/>
+
+    <TabPane fx:id="adminTabs"
+             tabClosingPolicy="UNAVAILABLE"
+             prefHeight="1050"
+             styleClass="admin-tabs"/>
+
+</VBox>

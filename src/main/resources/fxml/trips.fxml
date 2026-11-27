@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.TripController"
+      spacing="20"
+      styleClass="root-container">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <VBox spacing="8">
+
+            <Label text="My trips"
+                   styleClass="form-title"/>
+
+            <Label text="Create and manage your travel adventures."
+                   styleClass="subtitle"
+                   wrapText="true"/>
+
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ New trip"
+                styleClass="primary-button"
+                onAction="#handleNewTrip"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <Label fx:id="tripCountLabel"
+           text="0 trips"
+           styleClass="section-title"/>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"/>
+
+    <VBox fx:id="tripList"
+          spacing="15"/>
+
+</VBox>

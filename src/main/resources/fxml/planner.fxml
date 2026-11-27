@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.PlannerController"
+      styleClass="root-container"
+      spacing="22">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <Label text="AI Planner"
+           styleClass="form-title"/>
+
+    <Label text="Create personalized and optimized travel itineraries."
+           styleClass="subtitle"
+           wrapText="true"/>
+
+    <Label text="Hybrid AI and local optimization"
+           styleClass="role-label"/>
+
+    <!-- Trip selection -->
+
+    <VBox spacing="12"
+          styleClass="stat-card">
+
+        <Label text="Select trip"
+               styleClass="section-title"/>
+
+        <ComboBox fx:id="tripBox"
+                  promptText="Choose a trip"
+                  onAction="#handleTripChanged"
+                  maxWidth="Infinity"/>
+
+        <Separator/>
+
+        <Label fx:id="destinationLabel"
+               styleClass="section-title"/>
+
+        <Label fx:id="budgetLabel"
+               styleClass="stat-value"/>
+
+        <Label fx:id="durationLabel"
+               styleClass="subtitle"/>
+
+    </VBox>
+
+
+    <!-- AI Travel Assistant -->
+
+    <VBox spacing="15"
+          styleClass="stat-card">
+
+        <Label text="AI Travel Assistant"
+               styleClass="ai-section-title"/>
+
+        <HBox spacing="12"
+              alignment="CENTER_LEFT">
+
+            <Label fx:id="aiStatusLabel"
+                   text="AI connection not checked"
+                   styleClass="subtitle"
+                   wrapText="true"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="checkAIButton"
+                    text="Check connection"
+                    styleClass="secondary-button"
+                    onAction="#handleCheckAI"/>
+
+        </HBox>
+
+        <Separator/>
+
+        <Label text="Describe your ideal trip"
+               styleClass="field-label"/>
+
+        <TextArea fx:id="aiPromptArea"
+                  promptText="Describe your interests in English or Hungarian..."
+                  prefRowCount="4"
+                  wrapText="true"
+                  maxWidth="Infinity"
+                  styleClass="ai-text-area"/>
+
+        <Label text="AI will suggest preference weights based on your description. You can review and modify them before generating travel plans."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <HBox spacing="12"
+              alignment="CENTER_LEFT">
+
+            <Button fx:id="analyzeAIButton"
+                    text="Analyze preferences with AI"
+                    onAction="#handleAnalyzeAI"
+                    styleClass="ai-button"/>
+
+            <ProgressIndicator fx:id="aiProgressIndicator"
+                               prefWidth="25"
+                               prefHeight="25"
+                               visible="false"
+                               managed="false"/>
+
+        </HBox>
+
+        <Label fx:id="aiMessageLabel"
+               styleClass="subtitle"
+               wrapText="true"/>
+
+    </VBox>
+
+
+    <!-- Preferences -->
+
+    <VBox spacing="18"
+          styleClass="stat-card">
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="15">
+
+            <Label text="Travel preferences"
+                   styleClass="section-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Reset preferences"
+                    onAction="#handleResetPreferences"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <Label text="Adjust the importance of each attraction category."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <VBox fx:id="preferenceContainer"
+              spacing="15"/>
+
+    </VBox>
+
+    <!-- Constraints -->
+
+    <VBox spacing="18"
+          styleClass="stat-card">
+
+        <Label text="Travel constraints"
+               styleClass="section-title"/>
+
+        <Label text="Define the mandatory requirements of your travel plan."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <HBox spacing="20">
+
+            <VBox spacing="8"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Maximum daily minutes"
+                       styleClass="field-label"/>
+
+                <Spinner fx:id="dailyMinutesSpinner"
+                         editable="false"
+                         maxWidth="Infinity"/>
+
+            </VBox>
+
+            <VBox spacing="8"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Minimum transfer minutes"
+                       styleClass="field-label"/>
+
+                <Spinner fx:id="transferMinutesSpinner"
+                         editable="false"
+                         maxWidth="Infinity"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Label text="Maximum transport duration (minutes)"
+               styleClass="field-label"/>
+
+        <TextField fx:id="maxTransportField"
+                   promptText="Leave empty for unlimited duration"
+                   maxWidth="Infinity"/>
+
+        <CheckBox fx:id="accommodationCheckBox"
+                  text="Require accommodation"
+                  styleClass="planner-check-box"/>
+
+        <Separator/>
+
+        <HBox spacing="20">
+
+            <VBox spacing="10"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Required attractions"
+                       styleClass="section-title"/>
+
+                <Label text="Hold Ctrl to select multiple."
+                       styleClass="subtitle"/>
+
+                <ListView fx:id="requiredList"
+                          prefHeight="220"
+                          prefWidth="300"
+                          styleClass="planner-list"/>
+
+                <Button text="Clear selection"
+                        styleClass="secondary-button"
+                        onAction="#handleClearRequired"/>
+
+            </VBox>
+
+            <VBox spacing="10"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Excluded attractions"
+                       styleClass="section-title"/>
+
+                <Label text="Hold Ctrl to select multiple."
+                       styleClass="subtitle"/>
+
+                <ListView fx:id="excludedList"
+                          prefHeight="220"
+                          prefWidth="300"
+                          styleClass="planner-list"/>
+
+                <Button text="Clear selection"
+                        styleClass="secondary-button"
+                        onAction="#handleClearExcluded"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- Actions -->
+
+    <HBox spacing="15"
+          alignment="CENTER_RIGHT">
+
+        <Button fx:id="saveButton"
+                text="Save settings"
+                styleClass="secondary-button"
+                onAction="#handleSaveSettings"/>
+
+        <Button fx:id="generateButton"
+                text="Generate travel plans"
+                styleClass="primary-button"
+                onAction="#handleGenerate"/>
+
+    </HBox>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"/>
+
+    <Separator/>
+
+    <!-- Results -->
+
+    <Label text="Generated travel plans"
+           styleClass="form-title"/>
+
+    <Label text="Compare the estimated cost and profile-specific optimization scores."
+           styleClass="subtitle"
+           wrapText="true"/>
+
+    <VBox fx:id="resultsContainer"
+          spacing="18"/>
+
+</VBox>

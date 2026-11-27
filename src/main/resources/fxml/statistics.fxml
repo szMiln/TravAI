@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.StatisticsController"
+      spacing="22"
+      styleClass="root-container">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Statistics"
+           styleClass="form-title"/>
+
+    <Label text="Analyze your travel budgets and expenses."
+           styleClass="subtitle"/>
+
+    <VBox spacing="12" styleClass="stat-card">
+
+        <Label text="Select saved travel plan"
+               styleClass="section-title"/>
+
+        <ComboBox fx:id="planBox"
+                  onAction="#handlePlanChanged"
+                  maxWidth="Infinity"/>
+
+    </VBox>
+
+    <HBox spacing="15">
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Trip budget"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="budgetLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Estimated total"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="totalCostLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Remaining budget"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="remainingLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+    </HBox>
+
+    <VBox spacing="10" styleClass="stat-card">
+
+        <Label text="Budget utilization"
+               styleClass="subtitle"/>
+
+        <Label fx:id="usageLabel"
+               text="0%"
+               styleClass="stat-value"/>
+
+    </VBox>
+
+    <VBox spacing="15" styleClass="stat-card">
+
+        <Label text="Cost breakdown"
+               styleClass="section-title"/>
+
+        <PieChart fx:id="costChart"
+                  prefHeight="350"
+                  labelsVisible="true"
+                  legendVisible="true"
+                  legendSide="BOTTOM"/>
+
+    </VBox>
+
+    <VBox spacing="15" styleClass="stat-card">
+
+        <Label text="Budget utilization"
+               styleClass="section-title"/>
+
+        <PieChart fx:id="budgetChart"
+                  prefHeight="350"
+                  labelsVisible="true"
+                  legendVisible="true"
+                  legendSide="BOTTOM"/>
+
+    </VBox>
+
+    <VBox spacing="15" styleClass="stat-card">
+
+        <Label text="Estimated vs. actual expenses"
+               styleClass="section-title"/>
+
+        <Label text="Only expenses with recorded actual amounts are included."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <BarChart fx:id="expenseChart"
+                  prefHeight="350"
+                  animated="false"
+                  legendVisible="true">
+
+            <xAxis>
+                <CategoryAxis label="Expense category"/>
+            </xAxis>
+
+            <yAxis>
+                <NumberAxis label="Amount (HUF)"
+                            forceZeroInRange="true"/>
+            </yAxis>
+
+        </BarChart>
+
+    </VBox>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"/>
+
+</VBox>

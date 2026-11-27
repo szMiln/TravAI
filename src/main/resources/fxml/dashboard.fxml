@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="hu.travai.controller.DashboardController"
+            styleClass="root-container"
+            prefWidth="1280"
+            prefHeight="800">
+
+    <!-- Sidebar -->
+
+    <left>
+
+        <VBox spacing="12"
+              prefWidth="230"
+              minWidth="230"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="25" right="18"
+                        bottom="25" left="18"/>
+            </padding>
+
+            <Label text="TravAI"
+                   styleClass="brand-title"/>
+
+            <Label text="AI Travel Planner"
+                   styleClass="subtitle"/>
+
+            <Region prefHeight="20"/>
+
+            <Label text="WORKSPACE"
+                   styleClass="sidebar-section"/>
+
+            <Button text="Dashboard"
+                    styleClass="nav-button"
+                    onAction="#handleDashboard"
+                    maxWidth="Infinity"/>
+
+            <Button text="My trips"
+                    styleClass="nav-button"
+                    onAction="#handleMyTrips"
+                    maxWidth="Infinity"/>
+
+            <Button text="AI Planner"
+                    styleClass="nav-button"
+                    onAction="#handleAIPlanner"
+                    maxWidth="Infinity"/>
+
+            <Button text="Saved plans"
+                    onAction="#handleSavedPlans"
+                    styleClass="nav-button"
+                    maxWidth="Infinity"/>
+
+            <Button text="Expenses"
+                    styleClass="nav-button"
+                    onAction="#handleExpenses"
+                    maxWidth="Infinity"/>
+
+            <Button text="Statistics"
+                    styleClass="nav-button"
+                    onAction="#handleStatistics"
+                    maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="ACCOUNT"
+                   styleClass="sidebar-section"/>
+
+            <Button text="My profile"
+                    styleClass="nav-button"
+                    onAction="#handleProfile"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="adminButton"
+                    text="Administration"
+                    styleClass="nav-button"
+                    onAction="#handleAdmin"
+                    visible="false"
+                    managed="false"
+                    maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+
+            <Label fx:id="usernameLabel"
+                   styleClass="account-name"/>
+
+            <Label fx:id="roleLabel"
+                   styleClass="role-label"/>
+
+            <Button text="Sign out"
+                    styleClass="logout-button"
+                    onAction="#handleLogout"
+                    maxWidth="Infinity"/>
+
+        </VBox>
+
+    </left>
+
+    <!-- Main content -->
+
+    <center>
+
+        <VBox spacing="0">
+
+            <!-- Header -->
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="dashboard-header"
+                  prefHeight="70">
+
+                <padding>
+                    <Insets top="15" right="30"
+                            bottom="15" left="30"/>
+                </padding>
+
+                <Label fx:id="pageTitle"
+                       text="Dashboard"
+                       styleClass="page-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="TravAI | Workspace"
+                       styleClass="subtitle"/>
+
+            </HBox>
+
+            <!-- Scrollable content -->
+
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        styleClass="form-scroll"
+                        VBox.vgrow="ALWAYS">
+
+                <content>
+
+                    <StackPane alignment="TOP_LEFT">
+
+                        <!-- Dashboard home -->
+
+                        <VBox fx:id="dashboardContent"
+                              spacing="25">
+
+                            <padding>
+                                <Insets top="30" right="30"
+                                        bottom="30" left="30"/>
+                            </padding>
+
+                            <Label fx:id="welcomeLabel"
+                                   styleClass="form-title"/>
+
+                            <Label text="Ready to plan your next adventure?"
+                                   styleClass="subtitle"/>
+
+                            <!-- Statistics cards -->
+
+                            <HBox spacing="15">
+
+                                <VBox spacing="12"
+                                      styleClass="stat-card"
+                                      prefWidth="280"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="My trips"
+                                           styleClass="subtitle"/>
+
+                                    <Label fx:id="tripCountValue"
+                                           text="0"
+                                           styleClass="stat-value"/>
+
+                                    <Label text="Created trips"
+                                           styleClass="footer-label"/>
+
+                                </VBox>
+
+                                <VBox spacing="12"
+                                      styleClass="stat-card"
+                                      prefWidth="280"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Travel plans"
+                                           styleClass="subtitle"/>
+
+                                    <Label fx:id="planCountValue"
+                                           text="0"
+                                           styleClass="stat-value"/>
+
+                                    <Label text="Saved itineraries"
+                                           styleClass="footer-label"/>
+
+                                </VBox>
+
+                                <VBox spacing="12"
+                                      styleClass="stat-card"
+                                      prefWidth="280"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Total budget"
+                                           styleClass="subtitle"/>
+
+                                    <Label fx:id="totalBudgetValue"
+                                           text="0 Ft"
+                                           styleClass="stat-value"/>
+
+                                    <Label text="Planned travel budget"
+                                           styleClass="footer-label"/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- New trip banner -->
+
+                            <VBox spacing="15"
+                                  styleClass="dashboard-banner">
+
+                                <Label text="Plan your next adventure"
+                                       styleClass="banner-title"
+                                       wrapText="true"/>
+
+                                <Label text="Create a new trip and let TravAI optimize your itinerary."
+                                       styleClass="hero-description"
+                                       wrapText="true"/>
+
+                                <Button text="+ Create new trip"
+                                        styleClass="primary-button"
+                                        onAction="#handleNewTrip"/>
+
+                            </VBox>
+
+                            <Label text="Recent trips"
+                                   styleClass="section-title"/>
+
+                            <VBox fx:id="recentTripsContainer"
+                                  spacing="12"
+                                  styleClass="stat-card"/>
+
+                        </VBox>
+
+                        <!-- Dynamic module content -->
+
+                        <VBox fx:id="moduleContent"
+                              visible="false"
+                              managed="false"/>
+
+                        <!-- Temporary module content -->
+
+                        <VBox fx:id="placeholderContent"
+                              alignment="CENTER_LEFT"
+                              spacing="20"
+                              visible="false"
+                              managed="false">
+
+                            <padding>
+                                <Insets top="30" right="30"
+                                        bottom="30" left="30"/>
+                            </padding>
+
+                            <Label fx:id="placeholderTitle"
+                                   styleClass="form-title"/>
+
+                            <Label fx:id="placeholderDescription"
+                                   styleClass="subtitle"
+                                   wrapText="true"/>
+
+                            <VBox spacing="15"
+                                  styleClass="stat-card">
+
+                                <Label text="Module under development"
+                                       styleClass="section-title"/>
+
+                                <Label text="This feature will be available in a later development stage."
+                                       styleClass="subtitle"
+                                       wrapText="true"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                    </StackPane>
+
+                </content>
+
+            </ScrollPane>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

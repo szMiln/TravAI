@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.ProfileController"
+      spacing="22"
+      styleClass="root-container">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <Label text="My profile"
+           styleClass="form-title"/>
+
+    <Label text="Manage your account and security settings."
+           styleClass="subtitle"/>
+
+    <!-- Account information -->
+
+    <VBox spacing="15"
+          styleClass="stat-card">
+
+        <Label text="Account information"
+               styleClass="section-title"/>
+
+        <Separator/>
+
+        <Label text="Username"
+               styleClass="subtitle"/>
+
+        <Label fx:id="usernameLabel"
+               styleClass="stat-value"/>
+
+        <Separator/>
+
+        <Label text="Email address"
+               styleClass="subtitle"/>
+
+        <Label fx:id="emailLabel"
+               styleClass="section-title"/>
+
+        <Separator/>
+
+        <Label text="Account role"
+               styleClass="subtitle"/>
+
+        <Label fx:id="roleLabel"
+               styleClass="role-label"/>
+
+        <Separator/>
+
+        <Label text="Account status"
+               styleClass="subtitle"/>
+
+        <Label fx:id="accountStatusLabel"
+               styleClass="section-title"/>
+
+    </VBox>
+
+    <!-- Password change -->
+
+    <VBox spacing="15"
+          styleClass="stat-card">
+
+        <Label text="Change password"
+               styleClass="section-title"/>
+
+        <Label text="Update your password to keep your account secure."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <Separator/>
+
+        <Label text="Current password"
+               styleClass="field-label"/>
+
+        <PasswordField fx:id="currentPasswordField"
+                       promptText="Enter current password"/>
+
+        <Label text="New password"
+               styleClass="field-label"/>
+
+        <PasswordField fx:id="newPasswordField"
+                       promptText="Enter new password"/>
+
+        <Label text="Confirm new password"
+               styleClass="field-label"/>
+
+        <PasswordField fx:id="confirmPasswordField"
+                       promptText="Confirm new password"/>
+
+        <Label text="Your new password must contain at least 8 characters."
+               styleClass="subtitle"
+               wrapText="true"/>
+
+        <Button text="Change password"
+                styleClass="primary-button"
+                onAction="#handleChangePassword"/>
+
+        <Label fx:id="statusLabel"
+               styleClass="status-label"
+               wrapText="true"/>
+
+    </VBox>
+
+</VBox>

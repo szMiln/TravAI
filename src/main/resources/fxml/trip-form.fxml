@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.TripFormController"
+      styleClass="root-container"
+      spacing="12"
+      prefWidth="560">
+
+    <padding>
+        <Insets top="25" right="30"
+                bottom="25" left="30"/>
+    </padding>
+
+    <Label fx:id="formTitle"
+           text="Create new trip"
+           styleClass="form-title"/>
+
+    <Label text="Enter the details of your adventure."
+           styleClass="subtitle"/>
+
+    <Separator/>
+
+    <Label text="Trip name"
+           styleClass="field-label"/>
+
+    <TextField fx:id="nameField"
+               promptText="e.g. Weekend in Vienna"
+               maxWidth="Infinity"/>
+
+    <Label text="Destination"
+           styleClass="field-label"/>
+
+    <ComboBox fx:id="destinationBox"
+              promptText="Select a destination"
+              maxWidth="Infinity"/>
+
+    <HBox spacing="15">
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+            <Label text="Start date"
+                   styleClass="field-label"/>
+
+            <DatePicker fx:id="startDatePicker"
+                        editable="false"
+                        maxWidth="Infinity"/>
+
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+            <Label text="End date"
+                   styleClass="field-label"/>
+
+            <DatePicker fx:id="endDatePicker"
+                        editable="false"
+                        maxWidth="Infinity"/>
+
+        </VBox>
+
+    </HBox>
+
+    <Label text="Number of travelers"
+           styleClass="field-label"/>
+
+    <Spinner fx:id="travelerSpinner"
+             editable="false"
+             maxWidth="Infinity"/>
+
+    <Label text="Total budget (HUF)"
+           styleClass="field-label"/>
+
+    <TextField fx:id="budgetField"
+               promptText="e.g. 180000"
+               maxWidth="Infinity"/>
+
+    <Label text="Enter the total budget for all travelers."
+           styleClass="subtitle"
+           wrapText="true"/>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"
+           minHeight="25"/>
+
+    <Separator/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+
+        <Button text="Cancel"
+                styleClass="secondary-button"
+                onAction="#handleCancel"
+                cancelButton="true"/>
+
+        <Button text="Save trip"
+                styleClass="primary-button"
+                onAction="#handleSave"
+                defaultButton="true"/>
+
+    </HBox>
+
+</VBox>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.ExpenseController"
+      spacing="20"
+      styleClass="root-container">
+
+    <padding>
+        <Insets top="30" right="30"
+                bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Expenses"
+           styleClass="form-title"/>
+
+    <Label text="Track additional estimated and actual travel expenses."
+           styleClass="subtitle"
+           wrapText="true"/>
+
+    <VBox spacing="12" styleClass="stat-card">
+
+        <Label text="Select saved travel plan"
+               styleClass="section-title"/>
+
+        <ComboBox fx:id="planBox"
+                  onAction="#handlePlanChanged"
+                  maxWidth="Infinity"/>
+
+    </VBox>
+
+    <HBox spacing="15">
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Trip budget"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="budgetLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Estimated total"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="estimatedLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="10"
+              styleClass="stat-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Remaining budget"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="remainingLabel"
+                   text="0 Ft"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+    </HBox>
+
+    <VBox spacing="10" styleClass="stat-card">
+
+        <Label text="Recorded actual additional expenses"
+               styleClass="subtitle"/>
+
+        <Label fx:id="actualTotalLabel"
+               text="0 Ft"
+               styleClass="stat-value"/>
+
+        <Separator/>
+
+        <Label text="Projected total (actual where known)"
+               styleClass="subtitle"/>
+
+        <Label fx:id="projectedTotalLabel"
+               text="0 Ft"
+               styleClass="stat-value"/>
+
+    </VBox>
+
+    <VBox spacing="12" styleClass="stat-card">
+
+        <Label text="Add expense"
+               styleClass="section-title"/>
+
+        <Label text="Description"
+               styleClass="field-label"/>
+
+        <TextField fx:id="descriptionField"
+                   promptText="e.g. Dinner"/>
+
+        <Label text="Category"
+               styleClass="field-label"/>
+
+        <ComboBox fx:id="categoryBox"
+                  promptText="Select category"
+                  maxWidth="Infinity"/>
+
+        <HBox spacing="15">
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <Label text="Estimated amount (HUF)"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="estimatedField"
+                           promptText="10000"/>
+
+            </VBox>
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <Label text="Actual amount (optional)"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="actualField"
+                           promptText="12000"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Button fx:id="addButton"
+                text="Add expense"
+                styleClass="primary-button"
+                onAction="#handleAddExpense"/>
+
+    </VBox>
+
+    <Label text="Recorded expenses"
+           styleClass="section-title"/>
+
+    <TableView fx:id="expenseTable"
+               prefHeight="300"
+               styleClass="expense-table">
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+        </columnResizePolicy>
+
+        <columns>
+
+            <TableColumn fx:id="descriptionColumn"
+                         text="Description"
+                         prefWidth="250"/>
+
+            <TableColumn fx:id="categoryColumn"
+                         text="Category"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="estimatedColumn"
+                         text="Estimated"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="actualColumn"
+                         text="Actual"
+                         prefWidth="150"/>
+
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="12">
+
+        <Button text="Update actual amount"
+                styleClass="secondary-button"
+                onAction="#handleUpdateActual"/>
+
+        <Button text="Delete expense"
+                styleClass="danger-button"
+                onAction="#handleDeleteExpense"/>
+
+    </HBox>
+
+    <Label fx:id="statusLabel"
+           styleClass="status-label"
+           wrapText="true"/>
+
+    <Label text="Only additional expenses should be entered here. Accommodation, transport and scheduled activities are already included in the estimated plan cost."
+           styleClass="subtitle"
+           wrapText="true"/>
+
+</VBox>

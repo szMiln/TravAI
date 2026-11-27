@@ -1,0 +1,1058 @@
+
+/* TravAI - Global styles */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #0f172a;
+}
+
+.root-container {
+    -fx-background-color: #0f172a;
+}
+
+/* Branding panel */
+
+.branding-panel {
+    -fx-background-color: linear-gradient(
+            to bottom right,
+            #172554,
+            #1e3a8a,
+            #0f172a
+    );
+}
+
+.brand-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+.hero-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.hero-description {
+    -fx-font-size: 16px;
+    -fx-text-fill: #bfdbfe;
+}
+
+.feature-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #dbeafe;
+}
+
+/* Login panel */
+
+.login-panel {
+    -fx-background-color: #0f172a;
+}
+
+.form-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #94a3b8;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e2e8f0;
+}
+
+/* Input fields */
+
+.text-field,
+.password-field {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #334155;
+
+    -fx-padding: 12px 14px;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 1px;
+}
+
+/* Primary button */
+
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 8px;
+    -fx-padding: 13px 20px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #3b82f6;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Status messages */
+
+.status-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #f87171;
+}
+
+/* Footer */
+
+.footer-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+.separator .line {
+    -fx-border-color: #334155;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Navigation links */
+
+.navigation-link {
+    -fx-text-fill: #60a5fa;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.navigation-link:hover {
+    -fx-text-fill: #93c5fd;
+    -fx-underline: true;
+}
+
+.navigation-link:pressed {
+    -fx-text-fill: #3b82f6;
+}
+
+/* Registration scroll panel */
+
+.form-scroll {
+    -fx-background-color: #0f172a;
+    -fx-background: #0f172a;
+    -fx-padding: 0;
+}
+
+.form-scroll > .viewport {
+    -fx-background-color: #0f172a;
+}
+
+/* =========================================
+   TravAI - Dashboard
+   ========================================= */
+
+/* Sidebar */
+
+.sidebar {
+    -fx-background-color: #111d32;
+    -fx-border-color: #243248;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.sidebar-section {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+/* Navigation buttons */
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 12px 15px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e3a5f;
+    -fx-text-fill: #f8fafc;
+}
+
+.nav-button:pressed {
+    -fx-background-color: #2563eb;
+}
+
+.nav-button:focused {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+}
+
+/* Header */
+
+.dashboard-header {
+    -fx-background-color: #111827;
+    -fx-border-color: #243248;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Statistics cards */
+
+.stat-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+
+    -fx-padding: 22px;
+}
+
+.stat-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Dashboard banner */
+
+.dashboard-banner {
+    -fx-background-color: linear-gradient(
+            to right,
+            #1e3a8a,
+            #1e40af,
+            #172554
+    );
+
+    -fx-background-radius: 12px;
+    -fx-padding: 30px;
+}
+
+.banner-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e2e8f0;
+}
+
+/* User information */
+
+.account-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.role-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+/* Logout button */
+
+.logout-button {
+    -fx-background-color: #450a0a;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #fca5a5;
+    -fx-padding: 12px 15px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #7f1d1d;
+}
+
+/* Scrollbars */
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: #0f172a;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* =========================================
+   TravAI - Trip management
+   ========================================= */
+
+.trip-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+    -fx-padding: 22px;
+}
+
+.trip-card:hover {
+    -fx-border-color: #475569;
+}
+
+.trip-detail {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.trip-budget {
+    -fx-text-fill: #60a5fa;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Secondary buttons */
+
+.secondary-button {
+    -fx-background-color: #334155;
+    -fx-text-fill: #e2e8f0;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #475569;
+}
+
+/* Delete buttons */
+
+.danger-button {
+    -fx-background-color: #450a0a;
+    -fx-text-fill: #fca5a5;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #7f1d1d;
+}
+
+/* ComboBox */
+
+.combo-box {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-padding: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e2e8f0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #94a3b8;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+/* DatePicker */
+
+.date-picker {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8px;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #334155;
+    -fx-background-radius: 0 8px 8px 0;
+    -fx-cursor: hand;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: #cbd5e1;
+}
+
+/* Spinner */
+
+.spinner {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8px;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #334155;
+    -fx-cursor: hand;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: #cbd5e1;
+}
+
+/* =========================================
+   TravAI - AI Planner
+   ========================================= */
+
+/* Preference sliders */
+
+.slider .track {
+    -fx-background-color: #334155;
+    -fx-background-radius: 6px;
+    -fx-pref-height: 6px;
+}
+
+.slider .thumb {
+    -fx-background-color: #60a5fa;
+    -fx-background-radius: 12px;
+    -fx-pref-width: 17px;
+    -fx-pref-height: 17px;
+    -fx-cursor: hand;
+}
+
+.slider .thumb:hover {
+    -fx-background-color: #93c5fd;
+}
+
+/* Checkboxes */
+
+.planner-check-box {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+}
+
+.planner-check-box .box {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.planner-check-box:selected .box {
+    -fx-background-color: #2563eb;
+    -fx-border-color: #2563eb;
+}
+
+.planner-check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Attraction selection lists */
+
+.planner-list {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}
+
+.planner-list .list-cell {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #cbd5e1;
+    -fx-padding: 10px;
+}
+
+.planner-list .list-cell:filled:hover {
+    -fx-background-color: #1e293b;
+}
+
+.planner-list .list-cell:filled:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+/* Travel plan cards */
+
+.plan-card {
+    -fx-padding: 25px;
+    -fx-border-width: 1px 1px 1px 4px;
+}
+
+.plan-economy {
+    -fx-border-color: #334155 #334155 #334155 #22c55e;
+}
+
+.plan-balanced {
+    -fx-border-color: #334155 #334155 #334155 #3b82f6;
+}
+
+.plan-experience {
+    -fx-border-color: #334155 #334155 #334155 #a78bfa;
+}
+
+/* Budget progress bar */
+
+.progress-bar {
+    -fx-pref-height: 12px;
+}
+
+.progress-bar .track {
+    -fx-background-color: #334155;
+    -fx-background-radius: 6px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #60a5fa;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+    -fx-padding: 5px;
+}
+
+/* =========================================
+   TravAI - Artificial Intelligence
+   ========================================= */
+
+.ai-section-title {
+    -fx-text-fill: #c4b5fd;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* AI action buttons */
+
+.ai-button {
+    -fx-background-color: #6d28d9;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.ai-button:hover {
+    -fx-background-color: #7c3aed;
+}
+
+.ai-button:pressed {
+    -fx-background-color: #5b21b6;
+}
+
+.ai-button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* AI text input and explanation */
+
+.ai-text-area {
+    -fx-background-color: #0f172a;
+    -fx-control-inner-background: #0f172a;
+    -fx-text-fill: #e2e8f0;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-padding: 5px;
+    -fx-highlight-fill: #6d28d9;
+    -fx-highlight-text-fill: white;
+}
+
+.ai-text-area .content {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8px;
+}
+
+.ai-text-area:focused {
+    -fx-border-color: #a78bfa;
+}
+
+/* AI loading indicator */
+
+.progress-indicator {
+    -fx-progress-color: #a78bfa;
+}
+
+/* TravAI - Expenses */
+
+.expense-table {
+    -fx-background-color: #1e293b;
+    -fx-control-inner-background: #1e293b;
+    -fx-table-cell-border-color: #334155;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.expense-table .column-header-background,
+.expense-table .column-header,
+.expense-table .filler {
+    -fx-background-color: #334155;
+}
+
+.expense-table .column-header .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+    -fx-padding: 10px;
+}
+
+.expense-table .table-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 10px;
+}
+
+.expense-table .table-row-cell {
+    -fx-background-color: #1e293b;
+}
+
+.expense-table .table-row-cell:odd {
+    -fx-background-color: #172033;
+}
+
+.expense-table .table-row-cell:selected {
+    -fx-background-color: #2563eb;
+}
+
+.expense-table .placeholder .label {
+    -fx-text-fill: #94a3b8;
+}
+
+/* =========================================
+   TravAI - Statistics
+   ========================================= */
+
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 15px;
+}
+
+.chart-content {
+    -fx-padding: 10px;
+}
+
+.chart-title {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 18px;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #cbd5e1;
+}
+
+.chart-pie-label {
+    -fx-fill: #e2e8f0;
+    -fx-font-size: 12px;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #94a3b8;
+}
+
+.chart-pie {
+    -fx-border-color: #1e293b;
+    -fx-border-width: 2px;
+}
+
+.chart-plot-background {
+    -fx-background-color: #172033;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: #334155;
+}
+
+.chart-alternative-row-fill,
+.chart-alternative-column-fill {
+    -fx-fill: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: #94a3b8;
+}
+
+.axis-label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: #475569;
+}
+
+.default-color0.chart-pie {
+    -fx-pie-color: #3b82f6;
+}
+
+.default-color1.chart-pie {
+    -fx-pie-color: #22c55e;
+}
+
+.default-color2.chart-pie {
+    -fx-pie-color: #a78bfa;
+}
+
+.default-color3.chart-pie {
+    -fx-pie-color: #f59e0b;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #3b82f6;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: #a78bfa;
+}
+
+.default-color0.chart-legend-item-symbol {
+    -fx-background-color: #3b82f6;
+}
+
+.default-color1.chart-legend-item-symbol {
+    -fx-background-color: #22c55e;
+}
+
+.default-color2.chart-legend-item-symbol {
+    -fx-background-color: #a78bfa;
+}
+
+.default-color3.chart-legend-item-symbol {
+    -fx-background-color: #f59e0b;
+}
+
+.chart-bar.default-color1 {
+    -fx-bar-fill: #a78bfa;
+}
+.bar-chart .default-color1.chart-legend-item-symbol {
+    -fx-background-color: #a78bfa;
+}
+
+/* TravAI - Administration */
+
+.admin-tabs {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.admin-tabs .tab-header-area .tab-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.admin-tabs .tab {
+    -fx-background-color: #334155;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 6px 6px 0 0;
+}
+
+.admin-tabs .tab:selected {
+    -fx-background-color: #2563eb;
+}
+
+.admin-tabs .tab .tab-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.admin-tabs .tab-content-area {
+    -fx-background-color: #1e293b;
+}
+
+.admin-tabs .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* =========================================
+   TravAI - Dark Theme Improvements
+   ========================================= */
+
+/* Global text colors */
+
+.root {
+    -fx-text-base-color: #e2e8f0;
+    -fx-text-background-color: #e2e8f0;
+}
+
+/* =========================================
+   DatePicker / Calendar
+   ========================================= */
+
+.date-picker-popup {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 6px;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #334155;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: #1e293b;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #94a3b8;
+}
+
+.date-picker-popup .week-number-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #94a3b8;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-text-fill: #f1f5f9;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-background-color: #172033;
+    -fx-text-fill: #94a3b8;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #475569;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 2px;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .spinner .button {
+    -fx-background-color: transparent;
+}
+
+.date-picker-popup .spinner .button:hover {
+    -fx-background-color: #475569;
+}
+
+.date-picker-popup .spinner .left-arrow,
+.date-picker-popup .spinner .right-arrow {
+    -fx-background-color: #e2e8f0;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #334155;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: #e2e8f0;
+}
+
+/* =========================================
+   Dialogs / Confirmation windows
+   ========================================= */
+
+.dialog-pane {
+    -fx-background-color: #0f172a;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: #1e293b;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content {
+    -fx-background-color: #0f172a;
+    -fx-padding: 20px;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: #0f172a;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #475569;
+}
+
+.dialog-pane .button:default {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.dialog-pane .button:default:hover {
+    -fx-background-color: #3b82f6;
+}
+
+/* Dialog text fields */
+
+.dialog-pane .text-field,
+.dialog-pane .password-field {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #475569;
+    -fx-border-radius: 6px;
+}
+
+/* Dialog lists */
+
+.dialog-pane .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.dialog-pane .list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+}
+
+.dialog-pane .list-cell:filled:hover {
+    -fx-background-color: #334155;
+}
+
+.dialog-pane .list-cell:filled:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+/* =========================================
+   ComboBox dropdowns
+   ========================================= */
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+/* =========================================
+   Context menus
+   ========================================= */
+
+.context-menu {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.menu-item .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.menu-item:focused {
+    -fx-background-color: #2563eb;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: white;
+}
+
+/* =========================================
+   Tooltips
+   ========================================= */
+
+.tooltip {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+}
+/* =========================================
+   TravAI - Export buttons
+   ========================================= */
+
+.export-button {
+    -fx-background-color: #047857;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.export-button:hover {
+    -fx-background-color: #059669;
+}
+
+.export-button:pressed {
+    -fx-background-color: #065f46;
+}
+
+.export-button:disabled {
+    -fx-opacity: 0.5;
+}

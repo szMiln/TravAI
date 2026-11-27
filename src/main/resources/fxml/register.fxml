@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hu.travai.controller.RegisterController"
+      styleClass="root-container"
+      prefWidth="1000"
+      prefHeight="620">
+
+    <!-- Left branding panel -->
+
+    <VBox styleClass="branding-panel"
+          alignment="CENTER_LEFT"
+          spacing="24"
+          prefWidth="480"
+          minWidth="350"
+          HBox.hgrow="ALWAYS">
+
+        <padding>
+            <Insets top="50" right="45"
+                    bottom="50" left="45"/>
+        </padding>
+
+        <Label text="TravAI"
+               styleClass="brand-title"/>
+
+        <Label text="Explore without limits."
+               styleClass="hero-title"
+               wrapText="true"/>
+
+        <Label text="Create your account and start planning your next adventure."
+               styleClass="hero-description"
+               wrapText="true"/>
+
+        <Region prefHeight="15"/>
+
+        <Label text="Discover new destinations"
+               styleClass="feature-label"/>
+
+        <Label text="Create personalized travel plans"
+               styleClass="feature-label"/>
+
+        <Label text="Manage your travel budget"
+               styleClass="feature-label"/>
+
+        <Label text="Plan smarter with AI"
+               styleClass="feature-label"/>
+
+    </VBox>
+
+    <!-- Right registration panel -->
+
+    <ScrollPane fitToWidth="true"
+                fitToHeight="true"
+                hbarPolicy="NEVER"
+                styleClass="form-scroll"
+                prefWidth="520"
+                minWidth="400"
+                HBox.hgrow="ALWAYS">
+
+        <content>
+
+            <VBox alignment="CENTER_LEFT"
+                  spacing="9"
+                  styleClass="login-panel">
+
+                <padding>
+                    <Insets top="25" right="60"
+                            bottom="25" left="60"/>
+                </padding>
+
+                <Label text="Create account"
+                       styleClass="form-title"/>
+
+                <Label text="Start your journey with TravAI."
+                       styleClass="subtitle"/>
+
+                <Region prefHeight="5"/>
+
+                <Label text="Username"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="usernameField"
+                           promptText="Enter username"
+                           maxWidth="Infinity"/>
+
+                <Label text="Email address"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="emailField"
+                           promptText="Enter email address"
+                           maxWidth="Infinity"/>
+
+                <Label text="Password"
+                       styleClass="field-label"/>
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Minimum 8 characters"
+                               maxWidth="Infinity"/>
+
+                <Label text="Confirm password"
+                       styleClass="field-label"/>
+
+                <PasswordField fx:id="confirmPasswordField"
+                               promptText="Repeat password"
+                               maxWidth="Infinity"/>
+
+                <Button text="Create account"
+                        styleClass="primary-button"
+                        onAction="#handleRegister"
+                        defaultButton="true"
+                        maxWidth="Infinity"/>
+
+                <Label fx:id="statusLabel"
+                       styleClass="status-label"
+                       wrapText="true"
+                       minHeight="25"/>
+
+                <Separator/>
+
+                <HBox alignment="CENTER" spacing="5">
+
+                    <Label text="Already have an account?"
+                           styleClass="subtitle"/>
+
+                    <Hyperlink text="Sign in"
+                               styleClass="navigation-link"
+                               onAction="#handleBackToLogin"/>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </ScrollPane>
+
+</HBox>
